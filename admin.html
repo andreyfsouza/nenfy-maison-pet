@@ -16,18 +16,33 @@
 </head>
 <body>
 
-    <aside class="menu">
+    
+<aside class="menu">
+
+    <div class="cabecalho-menu">
 
         <div class="marca">
             🐾 Nenfy
             <small>Maison Pet</small>
         </div>
 
+        <button class="btn-menu" id="btnMenu"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navegacaoMenu">
+            ☰
+        </button>
+
+    </div>
+
+    <div class="navegacao-menu" id="navegacaoMenu">
+
         <span class="menu-titulo">GERENCIAMENTO</span>
 
         <nav>
             <a href="#inicio">📊 Visão geral</a>
-            <a href="#agenda">📅 Agendamentos</a>
+            <a href="#agenda">🗓️ Agendamentos</a>
             <a href="#financeiro">💰 Financeiro</a>
             <a href="index.html">🌐 Site do cliente</a>
         </nav>
@@ -36,7 +51,10 @@
             Painel administrativo
         </div>
 
-    </aside>
+    </div>
+
+</aside>
+
 
     <main class="conteudo">
 
@@ -199,6 +217,36 @@
     </main>
 
 
+
+<!-- Mensagem de sucesso da despesa -->
+
+<dialog id="modalSucessoDespesa" class="modal-admin">
+
+    <div class="modal-icone">✓</div>
+
+    <h2>Despesa registrada!</h2>
+
+    <p>
+        A despesa foi registrada com sucesso
+        e o financeiro foi atualizado.
+    </p>
+
+    <span class="modal-marca">
+        🐾 Nenfy Maison Pet
+    </span>
+
+    <form method="dialog" class="modal-botoes">
+
+        <button class="modal-confirmar"
+                style="width: 100%;">
+            Entendido
+        </button>
+
+    </form>
+
+</dialog>
+
+
 <!-- Confirmação personalizada do painel -->
 
 <dialog id="modalConfirmacao" class="modal-admin">
@@ -227,6 +275,76 @@
     </form>
 
 </dialog>
+
+
+<!-- Janela de edição de agendamento -->
+
+<dialog id="modalEdicao" class="modal-admin modal-edicao">
+
+    <div class="modal-icone">✎</div>
+
+    <h2>Editar agendamento</h2>
+
+    <p>Atualize os dados do atendimento.</p>
+
+    <form id="formEdicao" class="form-edicao">
+
+        <label for="editarPet">Nome do pet</label>
+        <input type="text" id="editarPet" required>
+
+        <label for="editarResponsavel">Responsável</label>
+        <input type="text" id="editarResponsavel" required>
+
+        <label for="editarTelefone">WhatsApp</label>
+        <input type="tel" id="editarTelefone" required>
+
+        <label for="editarServico">Serviço</label>
+        <input type="text" id="editarServico" required>
+
+        <div class="edicao-linha">
+
+            <div>
+                <label for="editarData">Data</label>
+                <input type="date" id="editarData" required>
+            </div>
+
+            <div>
+                <label for="editarHorario">Horário</label>
+                <input type="time" id="editarHorario" required>
+            </div>
+
+        </div>
+
+        <label for="editarValor">Valor do atendimento (R$)</label>
+        <input type="number" id="editarValor"
+               min="0" step="0.01" required>
+
+        <label class="edicao-checkbox">
+            <input type="checkbox" id="editarValorVariavel">
+            Valor variável (a partir de)
+        </label>
+
+        <span class="modal-marca">
+            🐾 Nenfy Maison Pet
+        </span>
+
+        <div class="modal-botoes">
+
+            <button type="button" id="voltarEdicao"
+                    class="modal-voltar">
+                Voltar
+            </button>
+
+            <button type="submit" class="modal-confirmar">
+                Salvar alterações
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
 
 <!-- Modal de pagamento -->
 <dialog id="modalPagamento" class="modal-pagamento">

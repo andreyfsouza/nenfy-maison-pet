@@ -582,3 +582,176 @@ footer {
 #confirmarPagamento:hover {
     background: #521c49;
 }
+
+
+/* Botão de excluir agendamento */
+
+.btn-excluir {
+    background-color: #fff0f0;
+    color: #c62828;
+    border: 1px solid #e57373;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-excluir:hover {
+    background-color: #c62828;
+    color: white;
+}
+
+
+
+/* Menu compacto para celular */
+
+.btn-menu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .menu {
+        padding: 14px 20px;
+    }
+
+    .cabecalho-menu {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .menu .marca {
+        margin: 0;
+    }
+
+    .btn-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .navegacao-menu {
+        display: none;
+    }
+
+    .navegacao-menu.aberto {
+        display: block;
+        padding-top: 20px;
+    }
+
+}
+
+
+
+/* Botão editar agendamento */
+
+.btn-editar {
+    background-color: #f3e8ff;
+    color: #702963;
+    border: 1px solid #c9a4d8;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-editar:hover {
+    background-color: #702963;
+    color: white;
+}
+
+
+
+/* Janela de edição de agendamentos */
+
+.modal-edicao {
+    width: 460px;
+    max-width: 92vw;
+    max-height: 90dvh;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.form-edicao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.form-edicao label {
+    color: #702963;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-edicao input:not([type="checkbox"]) {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #e2cfe0;
+    border-radius: 8px;
+    background: #fffafd;
+    font-size: 16px;
+    color: #503047;
+    margin-bottom: 5px;
+}
+
+.form-edicao input:focus {
+    outline: 2px solid #c9a4d8;
+}
+
+.edicao-linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.edicao-linha > div {
+    min-width: 0;
+}
+
+.edicao-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.edicao-checkbox input {
+    accent-color: #702963;
+    width: 18px;
+    height: 18px;
+}
+
+.form-edicao .modal-marca {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.form-edicao .modal-botoes {
+    margin-top: 8px;
+}
+
+@media (max-width: 380px) {
+
+    .edicao-linha {
+        grid-template-columns: 1fr;
+    }
+
+}

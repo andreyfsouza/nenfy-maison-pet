@@ -159,27 +159,47 @@ function carregarAgendamentos() {
             <div class="acoes"></div>
         `;
 
-        if (item.status === "Agendado") {
+      
+const acoes = cartao.querySelector(".acoes");
 
-            const acoes = cartao.querySelector(".acoes");
+if (item.status === "Agendado") {
 
-            const concluir = document.createElement("button");
-            concluir.className = "btn-concluir";
-            concluir.textContent = "Concluir atendimento";
+    const concluir = document.createElement("button");
+    concluir.className = "btn-concluir";
+    concluir.textContent = "Concluir atendimento";
 
-            concluir.onclick = () =>
-                alterarStatus(item.id, "Concluído");
+    concluir.onclick = () =>
+        alterarStatus(item.id, "Concluído");
 
-            const cancelar = document.createElement("button");
-            cancelar.className = "btn-cancelar";
-            cancelar.textContent = "Cancelar";
+    const cancelar = document.createElement("button");
+    cancelar.className = "btn-cancelar";
+    cancelar.textContent = "Cancelar";
 
-            cancelar.onclick = () =>
-                alterarStatus(item.id, "Cancelado");
+    cancelar.onclick = () =>
+        alterarStatus(item.id, "Cancelado");
 
-            acoes.append(concluir, cancelar);
 
-        }
+const editar = document.createElement("button");
+editar.className = "btn-editar";
+editar.textContent = "Editar";
+
+editar.onclick = () =>
+    editarAgendamento(item.id);
+
+acoes.append(concluir, editar, cancelar);
+
+}
+
+const excluir = document.createElement("button");
+excluir.className = "btn-excluir";
+excluir.textContent = "Excluir";
+
+excluir.onclick = () =>
+    excluirAgendamento(item.id);
+
+acoes.appendChild(excluir);
+
+
 
         lista.appendChild(cartao);
 
@@ -236,6 +256,38 @@ async function alterarStatus(id, novoStatus) {
     );
 
     carregarAgendamentos();
+
+}
+
+// Excluir agendamento
+
+async function excluirAgendamento(id) {
+
+    const agendamentos = buscarAgendamentos();
+
+    const item = agendamentos.find(
+        agendamento => agendamento.id === id
+    );
+
+    if (!item) return;
+
+    const mensagem = item.status === "Concluído"
+        ? "Excluir este atendimento também removerá sua receita do financeiro. Deseja continuar?"
+        : "Deseja excluir este agendamento definitivamente?";
+
+if (!(await confirmarAlteracao("Excluir", mensagem))) return;
+
+    const atualizados = agendamentos.filter(
+        agendamento => agendamento.id !== id
+    );
+
+    localStorage.setItem(
+        "agendamentos",
+        JSON.stringify(atualizados)
+    );
+
+    carregarAgendamentos();
+    atualizarFinanceiro();
 
 }
 
@@ -448,15 +500,21 @@ formDespesa.addEventListener("submit", function (evento) {
 
     atualizarFinanceiro();
 
-    alert("Despesa registrada com sucesso!");
+  document.getElementById("modalSucessoDespesa").showModal();
 
 });
 
 // Excluir uma despesa
 
-function excluirDespesa(id) {
 
-    if (!confirm("Deseja excluir esta despesa?")) return;
+async function excluirDespesa(id) {
+
+    const mensagem =
+        "Deseja excluir esta despesa definitivamente? O resultado financeiro será atualizado.";
+
+    if (!(await confirmarAlteracao("ExcluirDespesa", mensagem))) {
+        return;
+    }
 
     const despesas = buscarDespesas().filter(
         item => item.id !== id
@@ -470,6 +528,7 @@ function excluirDespesa(id) {
     atualizarFinanceiro();
 
 }
+
 
 // Atualizar ao trocar o mês
 
@@ -501,7 +560,8 @@ atualizarFinanceiro();
 
 // Confirmação personalizada
 
-function confirmarAlteracao(novoStatus) {
+
+function confirmarAlteracao(novoStatus, mensagem = "") {
 
     const modal = document.getElementById("modalConfirmacao");
     const titulo = document.getElementById("tituloConfirmacao");
@@ -510,16 +570,30 @@ function confirmarAlteracao(novoStatus) {
     const botao = document.getElementById("botaoConfirmar");
 
     const concluir = novoStatus === "Concluído";
+    const excluir = novoStatus === "Excluir";
+    const excluirDespesa = novoStatus === "ExcluirDespesa";
 
-    titulo.textContent = concluir
-        ? "Concluir atendimento?"
-        : "Cancelar atendimento?";
+    titulo.textContent = excluirDespesa
+        ? "Excluir despesa?"
+        : excluir
+            ? "Excluir agendamento?"
+            : concluir
+                ? "Concluir atendimento?"
+                : "Cancelar atendimento?";
 
-    texto.textContent = concluir
-        ? "Confirme a conclusão para informar o valor recebido e atualizar o financeiro."
-        : "Deseja realmente cancelar este agendamento?";
+    texto.textContent = excluir || excluirDespesa
+        ? mensagem
+        : concluir
+            ? "Confirme a conclusão para informar o valor recebido e atualizar o financeiro."
+            : "Deseja realmente cancelar este agendamento?";
 
-    icone.textContent = concluir ? "✓" : "!";
+    icone.textContent = excluir || excluirDespesa
+        ? "🗑️"
+        : concluir ? "✓" : "!";
+
+    botao.textContent = excluir || excluirDespesa
+        ? "Confirmar exclusão"
+        : "Confirmar";
 
     botao.classList.toggle("perigo", !concluir);
 
@@ -537,6 +611,7 @@ function confirmarAlteracao(novoStatus) {
 
 }
 
+
 function solicitarPagamento(valorInicial) {
 
     return new Promise((resolve) => {
@@ -544,6 +619,7 @@ function solicitarPagamento(valorInicial) {
         const modal = document.getElementById("modalPagamento");
         const campo = document.getElementById("valorRecebido");
         const previsto = document.getElementById("valorPrevisto");
+
 
         previsto.textContent = Number(valorInicial).toLocaleString(
             "pt-BR",
@@ -593,3 +669,154 @@ function solicitarPagamento(valorInicial) {
     });
 
 }
+
+
+// Menu compacto para celular
+
+const btnMenu = document.getElementById("btnMenu");
+const navegacaoMenu = document.getElementById("navegacaoMenu");
+
+if (btnMenu && navegacaoMenu) {
+
+    btnMenu.addEventListener("click", () => {
+
+        const aberto = navegacaoMenu.classList.toggle("aberto");
+
+        btnMenu.textContent = aberto ? "✕" : "☰";
+
+        btnMenu.setAttribute("aria-expanded", String(aberto));
+        btnMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+
+    });
+
+    navegacaoMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navegacaoMenu.classList.remove("aberto");
+
+            btnMenu.textContent = "☰";
+            btnMenu.setAttribute("aria-expanded", "false");
+            btnMenu.setAttribute("aria-label", "Abrir menu");
+
+        });
+
+    });
+
+}
+
+
+
+
+// =================================
+// EDIÇÃO DE AGENDAMENTOS
+// =================================
+
+const modalEdicao = document.getElementById("modalEdicao");
+const formEdicao = document.getElementById("formEdicao");
+
+let idEmEdicao = null;
+
+// Abrir janela e preencher os campos
+
+function editarAgendamento(id) {
+
+    const agendamentos = buscarAgendamentos();
+
+    const item = agendamentos.find(
+        agendamento => agendamento.id === id
+    );
+
+    if (!item || item.status !== "Agendado") return;
+
+    idEmEdicao = id;
+
+    document.getElementById("editarPet").value = item.pet;
+    document.getElementById("editarResponsavel").value = item.responsavel;
+    document.getElementById("editarTelefone").value = item.telefone;
+    document.getElementById("editarServico").value = item.servico;
+    document.getElementById("editarData").value = item.data;
+    document.getElementById("editarHorario").value = item.horario;
+    document.getElementById("editarValor").value = item.valor;
+
+    document.getElementById("editarValorVariavel").checked =
+        Boolean(item.valorVariavel);
+
+    modalEdicao.showModal();
+
+}
+
+// Fechar sem salvar
+
+document.getElementById("voltarEdicao")
+    .addEventListener("click", () => {
+
+        modalEdicao.close();
+
+    });
+
+modalEdicao.addEventListener("close", () => {
+
+    idEmEdicao = null;
+
+});
+
+// Salvar alterações
+
+formEdicao.addEventListener("submit", (evento) => {
+
+    evento.preventDefault();
+
+    const agendamentos = buscarAgendamentos();
+
+    const item = agendamentos.find(
+        agendamento => agendamento.id === idEmEdicao
+    );
+
+    if (!item || item.status !== "Agendado") {
+        modalEdicao.close();
+        return;
+    }
+
+    const pet = document.getElementById("editarPet").value.trim();
+    const responsavel = document.getElementById("editarResponsavel").value.trim();
+    const telefone = document.getElementById("editarTelefone").value.trim();
+    const servico = document.getElementById("editarServico").value.trim();
+    const data = document.getElementById("editarData").value;
+    const horario = document.getElementById("editarHorario").value;
+    const valorDigitado = document.getElementById("editarValor").value;
+    const valor = Number(valorDigitado);
+
+    if (
+        !pet || !responsavel || !telefone || !servico ||
+        !data || !horario || valorDigitado === "" ||
+        !Number.isFinite(valor) || valor < 0
+    ) {
+
+        alert("Preencha todos os campos corretamente.");
+        return;
+
+    }
+
+    item.pet = pet;
+    item.responsavel = responsavel;
+    item.telefone = telefone;
+    item.servico = servico;
+    item.data = data;
+    item.horario = horario;
+    item.valor = valor;
+
+    item.valorVariavel =
+        document.getElementById("editarValorVariavel").checked;
+
+    localStorage.setItem(
+        "agendamentos",
+        JSON.stringify(agendamentos)
+    );
+
+    modalEdicao.close();
+
+    carregarAgendamentos();
+    atualizarFinanceiro();
+
+});

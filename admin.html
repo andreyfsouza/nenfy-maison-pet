@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel | Nenfy Maison Pet</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <aside class="menu">
+
+        <div class="marca">
+            🐾 Nenfy
+            <small>Maison Pet</small>
+        </div>
+
+        <span class="menu-titulo">GERENCIAMENTO</span>
+
+        <nav>
+            <a href="#inicio">📊 Visão geral</a>
+            <a href="#agenda">📅 Agendamentos</a>
+            <a href="#financeiro">💰 Financeiro</a>
+            <a href="index.html">🌐 Site do cliente</a>
+        </nav>
+
+        <div class="rodape-menu">
+            Painel administrativo
+        </div>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header id="inicio">
+            <span class="subtitulo">PAINEL ADMINISTRATIVO</span>
+            <h1>Olá, seja bem-vinda! 💜</h1>
+            <p>Acompanhe e gerencie seu negócio.</p>
+        </header>
+
+        <div class="indicadores">
+
+            <div class="indicador">
+                <span>📅 Agendamentos pendentes</span>
+                <strong id="total-agendamentos">0</strong>
+            </div>
+
+            <div class="indicador">
+                <span>🐾 Atendimentos concluídos</span>
+                <strong id="total-concluidos">0</strong>
+            </div>
+
+            <div class="indicador">
+                <span>💰 Receita prevista</span>
+                <strong id="receita-prevista">R$ 0,00</strong>
+            </div>
+
+            <div class="indicador">
+                <span>💳 Receita realizada</span>
+                <strong id="receita-realizada">R$ 0,00</strong>
+            </div>
+
+        </div>
+
+        <section class="painel" id="agenda">
+
+            <div class="titulo-painel">
+                <div>
+                    <h2>Agendamentos</h2>
+                    <p>Gerencie seus atendimentos.</p>
+                </div>
+
+                <button onclick="carregarAgendamentos()">
+                    Atualizar
+                </button>
+            </div>
+
+            <div class="filtros">
+
+                <div>
+                    <label for="filtro-data">Data</label>
+                    <input type="date" id="filtro-data">
+                </div>
+
+                <div>
+                    <label for="filtro-status">Status</label>
+                    <select id="filtro-status">
+                        <option value="">Todos</option>
+                        <option>Agendado</option>
+                        <option>Concluído</option>
+                        <option>Cancelado</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="lista-agendamentos"></div>
+
+        </section>
+
+
+<section class="painel financeiro" id="financeiro">
+
+    <div class="titulo-painel">
+        <div>
+            <h2>Controle financeiro</h2>
+            <p>Acompanhe suas receitas e despesas.</p>
+        </div>
+
+        <div>
+            <label for="mes-financeiro">Período:</label>
+            <input type="month" id="mes-financeiro">
+        </div>
+    </div>
+
+    <div class="indicadores">
+
+        <div class="indicador">
+            <span>💰 Receitas do mês</span>
+            <strong id="receitas-mes" class="positivo">
+                R$ 0,00
+            </strong>
+        </div>
+
+        <div class="indicador">
+            <span>📉 Despesas do mês</span>
+            <strong id="despesas-mes" class="negativo">
+                R$ 0,00
+            </strong>
+        </div>
+
+        <div class="indicador">
+            <span>📊 Resultado financeiro</span>
+            <strong id="resultado-mes">R$ 0,00</strong>
+        </div>
+
+    </div>
+
+    <h3>Registrar nova despesa</h3>
+
+    <form id="form-despesa" class="form-despesa">
+
+        <div>
+            <label for="descricao-despesa">Descrição</label>
+            <input type="text" id="descricao-despesa"
+                   placeholder="Ex.: Compra de shampoo" required>
+        </div>
+
+        <div>
+            <label for="categoria-despesa">Categoria</label>
+            <select id="categoria-despesa" required>
+                <option>Produtos</option>
+                <option>Equipamentos</option>
+                <option>Água</option>
+                <option>Energia</option>
+                <option>Aluguel</option>
+                <option>Transporte</option>
+                <option>Marketing</option>
+                <option>Outros</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="valor-despesa">Valor (R$)</label>
+            <input type="number" id="valor-despesa"
+                   min="0.01" step="0.01"
+                   placeholder="0,00" required>
+        </div>
+
+        <div>
+            <label for="data-despesa">Data</label>
+            <input type="date" id="data-despesa" required>
+        </div>
+
+        <button type="submit">
+            + Registrar despesa
+        </button>
+
+    </form>
+
+    <h3>Despesas registradas</h3>
+
+    <div id="lista-despesas"></div>
+
+</section>
+
+        <footer>
+            Nenfy Maison Pet • Sistema de gerenciamento
+        </footer>
+
+    </main>
+
+
+<!-- Confirmação personalizada do painel -->
+
+<dialog id="modalConfirmacao" class="modal-admin">
+
+    <div id="iconeConfirmacao" class="modal-icone">✓</div>
+
+    <h2 id="tituloConfirmacao"></h2>
+
+    <p id="textoConfirmacao"></p>
+
+    <span class="modal-marca">
+        🐾 Nenfy Maison Pet
+    </span>
+
+    <form method="dialog" class="modal-botoes">
+
+        <button value="voltar" class="modal-voltar">
+            Voltar
+        </button>
+
+        <button value="confirmar" id="botaoConfirmar"
+                class="modal-confirmar">
+            Confirmar
+        </button>
+
+    </form>
+
+</dialog>
+
+<!-- Modal de pagamento -->
+<dialog id="modalPagamento" class="modal-pagamento">
+
+    <div class="icone-pagamento">💰</div>
+
+    <h2>Finalizar atendimento</h2>
+
+    <p>
+        Informe o valor recebido para concluir
+        o atendimento e atualizar o financeiro.
+    </p>
+
+    <div class="valor-previsto">
+        <span>Valor previsto do serviço</span>
+        <strong id="valorPrevisto">R$ 0,00</strong>
+    </div>
+
+    <label for="valorRecebido">
+        Valor recebido (R$)
+    </label>
+
+    <input
+        type="number"
+        id="valorRecebido"
+        min="0"
+        step="0.01"
+    >
+
+    <div class="marca-pagamento">
+        🐾 Nenfy Maison Pet
+    </div>
+
+    <div class="acoes-pagamento">
+
+        <button type="button" id="voltarPagamento">
+            Voltar
+        </button>
+
+        <button type="button" id="confirmarPagamento">
+            Finalizar
+        </button>
+
+    </div>
+
+</dialog>
+    <script src="admin.js"></script>
+
+</body>
+</html>

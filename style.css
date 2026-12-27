@@ -1,0 +1,427 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff9fc;
+    color: #702963;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 6%;
+    background-color: white;
+    border-bottom: 1px solid #eed9e8;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #702963;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #c99b55;
+}
+
+/* Página inicial */
+
+.inicio {
+    background: linear-gradient(120deg, #f8e4f1, #fff9fc);
+    padding: 80px 8%;
+    border-radius: 25px;
+    margin: 30px 5%;
+}
+
+.destaque {
+    color: #93468b;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 60px);
+    margin: 20px 0;
+}
+
+p {
+    color: #805c78;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 550px;
+}
+
+.botao {
+    display: inline-block;
+    background-color: #702963;
+    color: white;
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #93468b;
+}
+
+/* Seções */
+
+.secao {
+    padding: 40px 8%;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Rodapé */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #805c78;
+    border-top: 1px solid #eed9e8;
+}
+
+/* Catálogo de serviços */
+
+.categoria {
+    font-size: 24px;
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.lista-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.cartao-servico {
+    background-color: white;
+    border: 1px solid #eed9e8;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 15px #7029630d;
+    transition: 0.3s;
+}
+
+.cartao-servico:hover {
+    transform: translateY(-5px);
+    border-color: #c99b55;
+}
+
+.cartao-servico .icone {
+    font-size: 32px;
+}
+
+.cartao-servico h3 {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.cartao-servico strong {
+    color: #702963;
+    font-size: 20px;
+}
+
+/* Formulário de agendamento */
+
+.formulario {
+    max-width: 650px;
+    background-color: white;
+    border: 1px solid #eed9e8;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px #7029630d;
+}
+
+.formulario h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.formulario label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #eed9e8;
+    border-radius: 10px;
+    background-color: #fff9fc;
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #702963;
+    outline: none;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    border-color: #93468b;
+}
+
+.valor-total {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f8e4f1;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.formulario button {
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.formulario button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Serviços adicionais */
+
+.adicionais {
+    background-color: #fff9fc;
+    border: 1px solid #eed9e8;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.adicionais label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: normal;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.adicionais input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #702963;
+}
+
+.adicionais p {
+    font-size: 14px;
+}
+
+.formulario button:hover {
+    background-color: #93468b;
+}
+.formulario .adicionais input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.formulario .adicionais label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+/* Banner personalizado Nenfy Maison Pet */
+
+.inicio {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 5%;
+}
+
+.banner-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.banner-imagem {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-imagem img {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    border-radius: 24px;
+    border: 2px solid #c9a45c;
+    box-shadow: 0 12px 35px rgba(112, 41, 99, 0.18);
+}
+
+/* Adaptação para celular */
+
+@media (max-width: 768px) {
+
+    .inicio {
+        flex-direction: column;
+        padding: 35px 20px;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .inicio h1 {
+        font-size: 36px;
+    }
+
+    .banner-imagem {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .banner-imagem img {
+        max-width: 100%;
+        border-radius: 18px;
+    }
+
+}
+
+
+/* Acabamento visual para celular */
+
+@media (max-width: 768px) {
+
+    .inicio {
+        padding: 25px 18px;
+        gap: 20px;
+    }
+
+    .inicio h1 {
+        font-size: 32px;
+        line-height: 1.15;
+    }
+
+    .inicio p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .inicio .destaque {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .banner-imagem img {
+        border-radius: 16px;
+    }
+
+}
+
+/* Mensagem personalizada de confirmação */
+
+.modal-sucesso {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 420px;
+    padding: 35px 25px;
+    background: #ffffff;
+    border: 2px solid #c9a45c;
+    border-radius: 25px;
+    text-align: center;
+    color: #702963;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-sucesso::backdrop {
+    background: rgba(45, 15, 40, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.icone-sucesso {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    background: #f8e5f0;
+    color: #702963;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.modal-sucesso h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.modal-sucesso p {
+    color: #805c78;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.marca-modal {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.modal-sucesso button {
+    width: 100%;
+    padding: 15px;
+    background: #702963;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-sucesso button:hover {
+    background: #93468b;
+}
+

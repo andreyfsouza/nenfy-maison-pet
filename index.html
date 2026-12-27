@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nenfy Maison Pet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            🐾 Nenfy Maison Pet
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#agendamento">Agendamento</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+       
+<section class="inicio" id="inicio">
+
+    <div class="banner-texto">
+
+        <span class="destaque">
+            BELEZA • CONFORTO • CUIDADO
+        </span>
+
+        <h1>Seu pet lindo,<br>feliz e bem cuidado.</h1>
+
+        <p>
+            Banho, tosa e cuidados especiais com todo
+            o carinho que seu melhor amigo merece.
+        </p>
+
+        <a class="botao" href="#agendamento">
+            Agendar horário
+        </a>
+
+    </div>
+
+    <div class="banner-imagem">
+        <img src="imagens/banner.png"
+             alt="Nenfy Maison Pet">
+    </div>
+
+</section>
+
+
+        
+<section class="secao" id="servicos">
+
+    <h2>Nossos serviços</h2>
+    <p>Carinho e cuidado em cada atendimento.</p>
+
+    <h3 class="categoria">🐶 Serviços para cães</h3>
+
+    <div class="lista-servicos">
+
+        <div class="cartao-servico">
+            <span class="icone">🛁</span>
+            <h3>Banho</h3>
+            <strong>R$ 38,00</strong>
+        </div>
+
+        <div class="cartao-servico">
+            <span class="icone">✂️</span>
+            <h3>Banho + Tosa Higiênica</h3>
+            <strong>R$ 40,00</strong>
+        </div>
+
+        <div class="cartao-servico">
+            <span class="icone">🐾</span>
+            <h3>Banho + Tosa Completa</h3>
+            <strong>R$ 50,00</strong>
+        </div>
+
+        <div class="cartao-servico">
+            <span class="icone">✨</span>
+            <h3>Banho + Tosa Completa com nós</h3>
+            <strong>A partir de R$ 60,00</strong>
+        </div>
+
+        <div class="cartao-servico">
+            <span class="icone">🎀</span>
+            <h3>Tosa na Tesoura</h3>
+            <strong>R$ 80,00</strong>
+        </div>
+
+    </div>
+
+    <h3 class="categoria">🐱 Serviços para gatos</h3>
+
+    <div class="lista-servicos">
+
+        <div class="cartao-servico">
+            <span class="icone">🛁</span>
+            <h3>Banho - Pelo Médio</h3>
+            <strong>R$ 65,00</strong>
+        </div>
+
+        <div class="cartao-servico">
+            <span class="icone">🐱</span>
+            <h3>Banho - Pelo Longo</h3>
+            <strong>R$ 75,00</strong>
+        </div>
+
+        <div class="cartao-servico">
+            <span class="icone">🐾</span>
+            <h3>Banho - Pelo Muito Longo</h3>
+            <strong>R$ 85,00</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<section class="secao" id="agendamento">
+
+    <h2>Agende seu horário</h2>
+    <p>Escolha o melhor momento para cuidar do seu pet.</p>
+
+    <form class="formulario" id="formulario">
+
+        <h3>Vamos cuidar do seu pet? 🐾</h3>
+
+        <label for="responsavel">Nome do responsável</label>
+        <input type="text" id="responsavel"
+               placeholder="Seu nome" required>
+
+        <label for="telefone">WhatsApp</label>
+        <input type="tel" id="telefone"
+               placeholder="(00) 00000-0000" required>
+
+        <label for="pet">Nome do pet</label>
+        <input type="text" id="pet"
+               placeholder="Nome do animal" required>
+
+        <label for="animal">Tipo de animal</label>
+        <select id="animal" required>
+            <option value="">Selecione</option>
+            <option value="cao">Cachorro</option>
+            <option value="gato">Gato</option>
+        </select>
+
+        <label for="servico">Serviço desejado</label>
+        <select id="servico" required>
+            <option value="">Selecione o serviço</option>
+        </select>
+
+
+<label>Serviços adicionais</label>
+
+<div id="adicionais" class="adicionais">
+    <p>Selecione o tipo de animal.</p>
+</div>
+
+
+        <label for="data">Data do atendimento</label>
+        <input type="date" id="data" required>
+
+        <label for="horario">Horário</label>
+        <select id="horario" required>
+            <option value="">Selecione um horário</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+        </select>
+
+        <div class="valor-total">
+            Valor estimado:
+            <strong id="valor">R$ 0,00</strong>
+        </div>
+
+        <<button type="submit" class="botao">
+            Confirmar agendamento
+        </button>
+
+    </form>
+
+</section>
+
+    </main>
+
+    <footer>
+        Nenfy Maison Pet © 2026
+    </footer>
+
+
+<!-- Mensagem de confirmação -->
+
+<dialog id="modalSucesso" class="modal-sucesso">
+
+    <div class="icone-sucesso">✓</div>
+
+    <h2>Agendamento realizado!</h2>
+
+    <p>
+        O horário do seu pet foi reservado com sucesso.
+        Estamos esperando vocês com muito carinho!
+    </p>
+
+    <span class="marca-modal">
+        🐾 Nenfy Maison Pet
+    </span>
+
+    <button type="button" onclick="document.getElementById('modalSucesso').close()">
+        Concluir
+    </button>
+
+</dialog>
+
+<script src="script.js"></script>
+
+</body>
+</html>
